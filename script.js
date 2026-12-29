@@ -13,7 +13,7 @@
   // Guide-Formulare
   [].forEach.call(document.querySelectorAll('.gform'),function(g){
     var err=g.querySelector('.err'),btn=g.querySelector('button[type=submit]');
-    g.addEventListener('submit',function(ev){ev.preventDefault();var el=g.elements,msg='';
+    g.addEventListener('submit',function(ev){ev.preventDefault();if(btn.disabled)return;var el=g.elements,msg='';
       var wahl=[].filter.call(g.querySelectorAll('input[name=guides]'),function(x){return x.checked}).map(function(x){return x.value});
       if(!wahl.length)msg='Bitte wähle mindestens einen Guide aus.';
       else if(!el.name.value.trim())msg='Bitte gib deinen Namen an.';
@@ -42,17 +42,19 @@
     if(i===4){var v=f.elements.vorname.value.trim(),t=f.elements.telefon.value.trim(),e=f.elements.email.value.trim();
       if(!v||t.replace(/\D/g,'').length<6||!mailRe.test(e))msg='Bitte Vorname, Telefon und gültige E-Mail angeben.';
       else if(!f.elements.einwilligung.checked)msg='Bitte stimme der Kontaktaufnahme zu.'}
-    if(msg){err.textContent=msg;err.hidden=false;return false}return true}
+    if(msg){err.textContent=msg;err.hidden=false;return false}err.hidden=true;return true}
   next.addEventListener('click',function(){if(ok()){i++;show();window.scrollTo({top:f.offsetTop-80})}});
   prev.addEventListener('click',function(){i--;show()});
   f.querySelectorAll('.q:not([data-step="4"]):not([data-step="5"]) input').forEach(function(r){r.addEventListener('change',function(){setTimeout(function(){if(ok()){i++;show()}},180)})});
-  f.addEventListener('submit',function(ev){ev.preventDefault();if(!ok())return;
+  var laeuft=false;
+  f.addEventListener('submit',function(ev){ev.preventDefault();if(laeuft||!ok())return;
     var d={art:'check'};new FormData(f).forEach(function(v,k){d[k]=d[k]?d[k]+', '+v:v});delete d.einwilligung;
     d.einwilligung_kontakt='ja';d.einwilligung_text=f.querySelector('.consent span').textContent;d.einwilligung_version=f.getAttribute('data-version');d.seite=location.pathname;
     var ep=f.getAttribute('data-endpoint');
     function fertig(){steps.forEach(function(s){s.hidden=true});f.querySelector('.check-nav').hidden=true;f.querySelector('.progress').hidden=true;f.querySelector('.done').hidden=false}
     if(!ep){err.textContent='Entwurf: noch kein Empfänger eingerichtet, es wurde nichts gesendet.';err.hidden=false;return}
-    senden(ep,d).then(fertig).catch(function(){err.textContent='Das hat leider nicht geklappt. Bitte versuche es später noch einmal.';err.hidden=false})});
+    laeuft=true;send.disabled=true;send.textContent='Wird gesendet …';
+    senden(ep,d).then(fertig).catch(function(){laeuft=false;send.disabled=false;send.textContent='Eintragen';err.textContent='Das hat leider nicht geklappt. Bitte versuche es später noch einmal.';err.hidden=false})});
   show();
 })();
 (function(){
