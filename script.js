@@ -95,7 +95,7 @@
   var g=document.querySelector('.sprech');
   if(g){var cards=[].slice.call(g.children),z=document.createElement('p');z.className='zaehler';z.setAttribute('aria-live','polite');g.after(z);
     var zeig=function(){var n=cards.filter(function(c){return c.getAttribute('aria-pressed')==='true'}).length;
-      z.innerHTML=n?(n===1?'Eine davon kennst du.':n+' davon kennst du.')+' <a href="check.html">Sprich uns darauf an →</a>':'Tipp an, was du kennst.'};
+      z.innerHTML=n?(n===1?'Eine davon kennst du.':n+' davon kennst du.')+' <a href="check.html">Lass uns drüber reden →</a>':'Tipp an, was du kennst.'};
     cards.forEach(function(c){c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-pressed','false');
       function um(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');zeig()}
       c.addEventListener('click',um);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();um()}})});
