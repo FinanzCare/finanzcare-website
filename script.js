@@ -103,3 +103,76 @@
   var s=[].slice.call(document.querySelectorAll('.step'));
   if(s.length){var w=function(){s.forEach(function(x,i){if(x.getBoundingClientRect().top<innerHeight*(0.78-(innerWidth>960?i*0.1:0)))x.classList.add('an')})};addEventListener('scroll',w,{passive:true});w()}
 })();
+
+/* Mitmach-Bausteine */
+(function(){
+  var alle=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var eur=function(n){return Math.round(n).toLocaleString('de-DE')+' €'};
+  alle('[data-w]').forEach(function(w){
+    var art=w.getAttribute('data-w');
+    var o=function(n){return w.querySelector('[data-o="'+n+'"]')};
+    var v=function(id){return Number(document.getElementById(id).value)};
+    var zeigen=function(){alle('input[type=range]',w).forEach(function(r){var a=document.getElementById('o-'+r.id);if(a)a.textContent=Number(r.value).toLocaleString('de-DE',{maximumFractionDigits:2})+a.getAttribute('data-einheit')})};
+    var gruppe=function(sel,fn){alle(sel,w).forEach(function(g){alle('button',g).forEach(function(b){b.addEventListener('click',function(){alle('button',g).forEach(function(x){x.setAttribute('aria-pressed',x===b)});fn(b)})})})};
+    var rechne=function(){};
+    if(art==='avd'){
+      var sparen=function(mon,jahre,kinder,r,jung){
+        var rm=Math.pow(1+r,1/12)-1,jahr=mon*12,k=0,ich=0,staat=0,verlauf=[];
+        for(var j=1;j<=jahre;j++){
+          for(var m=0;m<12;m++){k=k*(1+rm)+mon;ich+=mon}
+          var z=0;if(jahr>=120){z=Math.min(jahr,360)*0.5+Math.max(0,Math.min(jahr,1800)-360)*0.25;if(j<=18)z+=kinder*Math.min(jahr,300);if(jung&&j===1)z+=200}
+          k+=z;staat+=z;verlauf.push([ich,staat,k])}
+        return verlauf};
+      rechne=function(){
+        var n=v('a-jahre'),r=v('a-rend')/100,c=v('a-kost')/100,jung=document.getElementById('a-jung').checked;
+        var e=sparen(v('a-mon'),n,v('a-kind'),r-c,jung)[n-1];
+        o('ich').textContent=eur(e[0]);o('staat').textContent=eur(e[1]);o('plus').textContent='+ '+eur(e[1]);o('summe').textContent=eur(e[2]);
+        /* Beitrag-Säule bleibt gleich hoch, die Zulage sitzt im selben Maßstab obendrauf (gedeckelt, damit sie ins Feld passt) */
+        o('h-staat').style.height=Math.min(130,e[1]/e[0]*180)+'px'};
+      /* Ein Auftritt: Säulen wachsen, dann fällt die Zulage obendrauf, sobald die Grafik zu sehen ist */
+      if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+        var z=w.querySelector('.zwei');z.classList.add('wartet');
+        var io2=new IntersectionObserver(function(x){if(x[0].isIntersecting){z.classList.remove('wartet');io2.disconnect()}},{threshold:0.5});io2.observe(z)}
+    }
+    if(art==='einkommen'){
+      var teiler=12;gruppe('.umschalt',function(b){var neu=Number(b.getAttribute('data-zeit')),f=document.getElementById('e-brutto');if(neu!==teiler){f.value=Math.round(f.value*teiler/neu);teiler=neu}rechne()});
+      rechne=function(){var jahr=Math.max(0,v('e-brutto'))*teiler,n=67-v('e-alter');o('summe').textContent=eur(jahr*n);o('satz').textContent='Das sind '+n+' Jahre mit je '+eur(jahr)+' brutto.'};
+    }
+    if(art==='kasse'){
+      rechne=function(){var br=Math.min(v('k-brutto'),6375),a=v('k-alt'),b=v('k-neu'),d=br*12*(a-b)/100/2;
+        o('summe').textContent=eur(Math.abs(d));o('satz').textContent=d>0?'weniger bei der günstigeren Kasse, etwa '+eur(d/12)+' im Monat.':d<0?'mehr: Die Vergleichskasse wäre teurer.':'Kein Unterschied beim Zusatzbeitrag.';
+        o('b-alt').style.width=a/4.4*100+'%';o('b-neu').style.width=b/4.4*100+'%'};
+    }
+    if(art==='zahn'){
+      var proz=60;gruppe('.umschalt',function(b){proz=Number(b.getAttribute('data-proz'));rechne()});
+      rechne=function(){var r=v('z-rech'),g=Math.min(v('z-regel'),r),k=g*proz/100;o('summe').textContent=eur(r-k);o('satz').textContent='Die Kasse zahlt '+eur(k)+' ('+proz+' % der einfachsten Versorgung).';o('b-kasse').style.width=k/r*100+'%';o('b-du').style.width=(1-k/r)*100+'%'};
+    }
+    if(art==='brille'){
+      rechne=function(){o('satz').textContent=v('b-dpt')>6?'Ab hier zahlt die Kasse in der Regel bei den Gläsern mit. Das Gestell bleibt bei dir.':'Die Brille zahlst du in diesem Bereich in der Regel komplett selbst.'};
+    }
+    if(art==='bkv'){
+      var wahl=function(){var x=alle('.chips button[aria-pressed=true]',w).map(function(b){return b.textContent});o('wahl').textContent=x.length?'Dir wichtig: '+x.join(', ')+'. Genau danach lohnt es sich zu fragen.':''};
+      alle('.chips button',w).forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');wahl()})});
+      rechne=function(){var b=v('v-bei');o('summe').textContent=eur(b*12);o('satz').textContent=b<=50?'Steuer- und sozialabgabenfrei.':'Über der Grenze: Jetzt ist der ganze Betrag steuerpflichtig.'};
+    }
+    if(art==='teilzeit'){
+      rechne=function(){var voll=v('t-voll'),p=v('t-proz')/100,n=v('t-jahre'),rv=voll*12/51944*n*42.52,d=rv*(1-p);
+        o('summe').textContent=eur(d);o('satz').textContent=p<1?'Und zwar jeden Monat, solange du Rente bekommst.':'Bei voller Stelle fehlt nichts.';
+        o('b-voll').style.width='100%';o('b-teil').style.width=p*100+'%'};
+    }
+    if(art==='wege'){
+      gruppe(':scope',function(){});
+      alle('button',w).forEach(function(b){b.addEventListener('click',function(){alle('button',w).forEach(function(x){x.setAttribute('aria-pressed',x===b)});w.parentNode.querySelector('[data-o=satz]').textContent=b.textContent+': '+b.getAttribute('data-text')})});
+    }
+    if(art==='wechsel'){gruppe('.umschalt',function(b){alle('[data-blatt]',w).forEach(function(x){x.hidden=x.getAttribute('data-blatt')!==b.getAttribute('data-ziel')})})}
+    if(art==='abhaken'){
+      var tipps={ja:'Gut. Dann lohnt der Blick, ob Zuschuss und Höhe noch passen.',nein:'Frag in der Personalabteilung, was dein Träger anbietet.','?':'Schau auf deine Gehaltsabrechnung, oder wir schauen zusammen.'};
+      gruppe('.umschalt',function(b){var n=alle('button[aria-pressed=true]',w),offen=n.filter(function(x){return x.getAttribute('data-a')!=='ja'}).length;
+        o('satz').textContent=n.length<3?tipps[b.getAttribute('data-a')]:offen?offen+' von 3 sind offen. Die gehen wir gern mit dir durch.':'Alle drei vorhanden. Dann prüfen wir, ob sie zu dir passen.'});
+    }
+    if(art==='sehen'&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+      w.classList.add('wartet');var io=new IntersectionObserver(function(x){if(x[0].isIntersecting){w.classList.remove('wartet');io.disconnect()}},{threshold:0.2});io.observe(w)}
+    w.addEventListener('input',function(){zeigen();rechne()});
+    zeigen();rechne();
+  });
+})();

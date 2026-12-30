@@ -25,7 +25,7 @@
       <div class="nav-group"><button class="nav-parent is-active" type="button" aria-expanded="false" aria-controls="m-themen">Themen<span class="caret" aria-hidden="true"></span></button><div class="nav-menu" id="m-themen"><a href="arbeitgeber-zuschuesse.html"><strong>Arbeitgeber-Zuschüsse</strong><span>Was dein Arbeitgeber dazugibt</span></a><a href="absicherung.html"><strong>Absicherung</strong><span>Wenn du nicht mehr arbeiten kannst</span></a><a href="betriebliche-bu.html"><strong>Betriebliche BU</strong><span>Absicherung über den Arbeitgeber</span></a><a href="altersvorsorge.html"><strong>Altersvorsorge</strong><span>Damit es im Alter reicht</span></a><a href="krankenkasse.html"><strong>Krankenkasse</strong><span>Beitrag, Zusatzbeitrag, Wechsel</span></a><a href="krankenzusatz.html"><strong>Krankenzusatz</strong><span>Zahn, Brille, Krankenhaus: was die Kasse nicht zahlt</span></a><a href="betriebliche-kv.html"><strong>Betriebliche KV</strong><span>Gesundheitsleistungen vom Arbeitgeber</span></a><a href="teilzeit.html" aria-current=page><strong>Teilzeit</strong><span>Was Teilzeit für Rente und Geld heißt</span></a></div></div>
       <a class="nav-link" href="altersvorsorgedepot-guide.html">Altersvorsorgedepot</a><a class="nav-link" href="guides.html">Kostenlose Guides</a><a class="nav-link" href="wissen.html">Wissen</a><a class="nav-link" href="ueber-uns.html">Über uns</a>
     </nav>
-    <a class="btn btn-green btn-sm" href="termin.html">Erstgespräch anfragen</a>
+    <a class="btn btn-green btn-sm" href="check.html">60-Sekunden-Check</a>
     <button class="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i></button>
   </div>
   <nav class="mnav" hidden aria-label="Mobile Navigation"><span class="mnav-h">Themen</span><a class="mnav-sub" href="arbeitgeber-zuschuesse.html">Arbeitgeber-Zuschüsse</a><a class="mnav-sub" href="absicherung.html">Absicherung</a><a class="mnav-sub" href="betriebliche-bu.html">Betriebliche BU</a><a class="mnav-sub" href="altersvorsorge.html">Altersvorsorge</a><a class="mnav-sub" href="krankenkasse.html">Krankenkasse</a><a class="mnav-sub" href="krankenzusatz.html">Krankenzusatz</a><a class="mnav-sub" href="betriebliche-kv.html">Betriebliche KV</a><a class="mnav-sub" href="teilzeit.html" aria-current=page>Teilzeit</a><a href="altersvorsorgedepot-guide.html">Altersvorsorgedepot</a><a href="guides.html">Kostenlose Guides</a><a href="wissen.html">Wissen</a><a href="ueber-uns.html">Über uns</a><a href="check.html">60-Sekunden-Check</a><a class="btn btn-green" href="termin.html">Erstgespräch anfragen</a></nav>
@@ -38,6 +38,21 @@
   <p class="lead">Viele in der Pflege arbeiten in Teilzeit: aus Belastung, für die Familie oder weil Vollzeit im Schichtdienst kaum zu schaffen ist. Das ist verständlich, aber es hat Folgen für die Rente.</p>
   <div class="hero-actions"><a class="btn btn-green btn-lg" href="altersvorsorgedepot-guide.html#anfordern">Kostenlosen Guide holen →</a><a class="btn btn-ghost btn-lg" href="check.html">60-Sekunden-Check</a></div>
 </div></section>
+<section class="band band-tint" id="mitmachen"><div class="wrap"><h2>Was macht Teilzeit mit deiner Rente?</h2><p class="lead">Stell deine Stunden ein und schau, was später im Monat fehlt.</p>
+<div class="calc" data-w="teilzeit">
+  <div class="calc-in">
+    <div class="calc-field"><label for="t-voll">Dein Brutto bei Vollzeit <output id="o-t-voll" data-einheit=" €"></output></label><input type="range" id="t-voll" min="2000" max="6000" step="50" value="3850"></div>
+    <div class="calc-field"><label for="t-proz">Deine Stelle <output id="o-t-proz" data-einheit=" %"></output></label><input type="range" id="t-proz" min="20" max="100" step="5" value="60"></div>
+    <div class="calc-field"><label for="t-jahre">So lange in Teilzeit <output id="o-t-jahre" data-einheit=" Jahre"></output></label><input type="range" id="t-jahre" min="1" max="40" step="1" value="10"></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <p class="calc-label">Weniger gesetzliche Rente im Monat</p>
+    <p class="calc-big"><span data-o="summe"></span></p>
+    <p data-o="satz"></p>
+    <div class="gap-bars" aria-hidden="true"><div><span>Rente aus diesen Jahren in Vollzeit</span><div class="track"><span class="b-want" data-o="b-voll"></span></div></div><div><span>in deiner Teilzeit</span><div class="track"><span class="b-vw" data-o="b-teil"></span></div></div></div>
+  </div>
+</div>
+<p class="fine">Grobe Schätzung in heutigen Werten (Rentenwert 42,52 €, Durchschnittsentgelt 2026: 51.944 €), brutto, ohne Rentenanpassungen, Kindererziehungszeiten und Zusatzversorgung. Verbindlich ist deine Renteninformation.</p></div></section>
 <section class="band"><div class="wrap">
   <h2>In Zahlen</h2>
   <div class="zahlen"><div class="zahl"><b>10 €</b><p>im Monat reichen: Der Staat legt im Altersvorsorgedepot 60 € im Jahr dazu.</p><small>BGBl. 2026 I Nr. 156, eigene Rechnung</small></div><div class="zahl"><b>25 €</b><p>im Monat, und die volle Kinderzulage von 300 € je Kind ist drin.</p><small>BGBl. 2026 I Nr. 156, BMF-FAQ</small></div><div class="zahl"><b>120 €</b><p>im Jahr ist der Mindestbeitrag, sonst gibt es keine Zulage.</p><small>BGBl. 2026 I Nr. 156</small></div></div>
@@ -51,7 +66,6 @@
   <div class="grid grid-3"><article class="card"><h3>Renteninformation ansehen</h3><p>Sie zeigt, was nach heutigem Stand zu erwarten ist. Daran siehst du, wie groß der Abstand zu deinem Wunsch ist.</p></article><article class="card"><h3>Kleine Beträge, früh beginnen</h3><p>Ab 2027 wird gerade der kleine Beitrag stark gefördert: Auf die ersten 30 € im Monat gibt der Staat 50 Cent je Euro dazu. Das gilt auch in Teilzeit, solange du in die Rentenversicherung einzahlst.</p></article><article class="card"><h3>Zuschüsse vom Arbeitgeber prüfen</h3><p>Betriebsrente, VL und Zusatzversorgung laufen oft auch in Teilzeit weiter, nur kleiner. Was bei dir gilt, klären wir im Gespräch.</p></article></div>
   <p class="fine">Allgemeine Information, keine Rentenauskunft und keine Anlageberatung. Verbindlich ist deine Renteninformation.</p>
 </div></section>
-
 <section class="band band-tint"><div class="wrap guide-teaser">
   <article class="gcard"><img src="assets/cover-avd-guide.png" alt="Titelseite Altersvorsorgedepot-Guide" width="300" height="424" loading="lazy">
   <div><p class="eyebrow">Kostenlos · PDF · 14 Seiten</p><h3>Altersvorsorgedepot-Guide</h3><p>Das neue Altersvorsorgedepot ab 2027, einfach erklärt: wer es bekommt, wie viel der Staat dazulegt, was es kostet und was mit deinem Riester-Vertrag passiert.</p><ul class="mini"><li>Zulagen-Tabelle: Was der Staat bei 10, 30, 50, 100 und 150 € im Monat dazulegt</li><li>Drei Varianten im Vergleich, mit Kosten und Grenzen</li><li>Riester: weiterlaufen, ruhen lassen oder übertragen</li></ul><a class="more" href="altersvorsorgedepot-guide.html">Mehr zum Altersvorsorgedepot-Guide →</a></div></article>
@@ -60,13 +74,11 @@
   <h2>Häufige Fragen</h2>
   <div class="faq"><details><summary>Lohnt sich Vorsorge, wenn ich wenig übrig habe?</summary><p>Oft ja, in kleinem Rahmen. Wir suchen einen Betrag, der dir nicht wehtut und trotzdem etwas bewirkt.</p></details><details><summary>Kann ich später aufstocken?</summary><p>Ja, die meisten Lösungen lassen Erhöhungen zu. Dann hast du Luft, wenn die Stundenzahl wieder steigt.</p></details><details><summary>Ich bin in Elternzeit oder pausiere. Was dann?</summary><p>Auch dann kannst du die Förderung im Altersvorsorgedepot oft weiter bekommen, etwa in der Kindererziehungszeit für ein Kind unter 3 Jahren. Sprich uns an, wir schauen auf deinen Fall.</p></details></div>
 </div></section>
-
 <section class="band band-navy cta-band"><div class="wrap center">
   <h2>Fang mit einem Guide an. Den Rest klären wir zusammen.</h2><p class="lead">Hol dir unseren Pflegereport oder den Altersvorsorgedepot-Guide. Kostenlos per E-Mail, danach ein kurzer Anruf von uns.</p>
   <a class="btn btn-green btn-lg" href="altersvorsorgedepot-guide.html#anfordern">Altersvorsorgedepot-Guide kostenlos holen →</a>
   <p class="cta-alt">Lieber direkt sprechen? <a href="check.html">60-Sekunden-Check</a>, dann melden wir uns.</p>
-</div></section>
-</main>
+</div></section></main>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><img class="foot-logo" src="assets/logo.png" alt="FinanzCare – Verstehen. Planen. Vorsorgen." width="260" height="170"></div>

@@ -25,7 +25,7 @@
       <div class="nav-group"><button class="nav-parent is-active" type="button" aria-expanded="false" aria-controls="m-themen">Themen<span class="caret" aria-hidden="true"></span></button><div class="nav-menu" id="m-themen"><a href="arbeitgeber-zuschuesse.html"><strong>Arbeitgeber-Zuschüsse</strong><span>Was dein Arbeitgeber dazugibt</span></a><a href="absicherung.html"><strong>Absicherung</strong><span>Wenn du nicht mehr arbeiten kannst</span></a><a href="betriebliche-bu.html" aria-current=page><strong>Betriebliche BU</strong><span>Absicherung über den Arbeitgeber</span></a><a href="altersvorsorge.html"><strong>Altersvorsorge</strong><span>Damit es im Alter reicht</span></a><a href="krankenkasse.html"><strong>Krankenkasse</strong><span>Beitrag, Zusatzbeitrag, Wechsel</span></a><a href="krankenzusatz.html"><strong>Krankenzusatz</strong><span>Zahn, Brille, Krankenhaus: was die Kasse nicht zahlt</span></a><a href="betriebliche-kv.html"><strong>Betriebliche KV</strong><span>Gesundheitsleistungen vom Arbeitgeber</span></a><a href="teilzeit.html"><strong>Teilzeit</strong><span>Was Teilzeit für Rente und Geld heißt</span></a></div></div>
       <a class="nav-link" href="altersvorsorgedepot-guide.html">Altersvorsorgedepot</a><a class="nav-link" href="guides.html">Kostenlose Guides</a><a class="nav-link" href="wissen.html">Wissen</a><a class="nav-link" href="ueber-uns.html">Über uns</a>
     </nav>
-    <a class="btn btn-green btn-sm" href="termin.html">Erstgespräch anfragen</a>
+    <a class="btn btn-green btn-sm" href="check.html">60-Sekunden-Check</a>
     <button class="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i></button>
   </div>
   <nav class="mnav" hidden aria-label="Mobile Navigation"><span class="mnav-h">Themen</span><a class="mnav-sub" href="arbeitgeber-zuschuesse.html">Arbeitgeber-Zuschüsse</a><a class="mnav-sub" href="absicherung.html">Absicherung</a><a class="mnav-sub" href="betriebliche-bu.html" aria-current=page>Betriebliche BU</a><a class="mnav-sub" href="altersvorsorge.html">Altersvorsorge</a><a class="mnav-sub" href="krankenkasse.html">Krankenkasse</a><a class="mnav-sub" href="krankenzusatz.html">Krankenzusatz</a><a class="mnav-sub" href="betriebliche-kv.html">Betriebliche KV</a><a class="mnav-sub" href="teilzeit.html">Teilzeit</a><a href="altersvorsorgedepot-guide.html">Altersvorsorgedepot</a><a href="guides.html">Kostenlose Guides</a><a href="wissen.html">Wissen</a><a href="ueber-uns.html">Über uns</a><a href="check.html">60-Sekunden-Check</a><a class="btn btn-green" href="termin.html">Erstgespräch anfragen</a></nav>
@@ -38,6 +38,28 @@
   <p class="lead">Manche Träger bieten Berufsunfähigkeitsschutz im Gruppenvertrag an. Das kann praktisch sein. Es gibt aber Punkte, die du vorher kennen solltest.</p>
   <div class="hero-actions"><a class="btn btn-green btn-lg" href="pflegereport.html#anfordern">Kostenlosen Guide holen →</a><a class="btn btn-ghost btn-lg" href="check.html">60-Sekunden-Check</a></div>
 </div></section>
+<section class="band band-tint" id="mitmachen"><div class="wrap"><h2>Was ist deine Arbeitskraft wert?</h2><p class="lead">Trag ein, was du verdienst. Die Zahl überrascht die meisten.</p>
+<div class="calc" data-w="einkommen">
+  <div class="calc-in">
+    <label class="field">Dein Bruttogehalt<input type="number" id="e-brutto" inputmode="numeric" min="0" max="1000000" step="100" value="3200"></label>
+    <div class="umschalt" role="group" aria-label="Zeitraum"><button type="button" data-zeit="12" aria-pressed="true">pro Monat</button><button type="button" data-zeit="1" aria-pressed="false">pro Jahr</button></div>
+    <div class="calc-field"><label for="e-alter">Dein Alter <output id="o-e-alter" data-einheit=" Jahre"></output></label><input type="range" id="e-alter" min="17" max="66" step="1" value="30"></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <p class="calc-label">Bis 67 verdienst du ungefähr noch</p>
+    <p class="calc-big"><span data-o="summe"></span></p>
+    <p data-o="satz"></p>
+    <p class="frage">Und, schon abgesichert?</p>
+    <p><a class="btn btn-green" href="check.html">60-Sekunden-Check →</a></p>
+  </div>
+</div>
+<p class="fine">Einfache Rechnung: Bruttogehalt mal Jahre bis 67, ohne Gehaltserhöhungen und Sonderzahlungen. Deine Eingaben bleiben in deinem Browser.</p></div></section>
+<section class="band" id="vergleich"><div class="wrap"><h2>Gruppenvertrag oder eigener Vertrag?</h2><p class="lead">Tipp hin und her und schau, was sich ändert.</p>
+<div class="wechsel" data-w="wechsel">
+  <div class="umschalt" role="group" aria-label="Vertragsart"><button type="button" data-ziel="0" aria-pressed="true">Über den Arbeitgeber</button><button type="button" data-ziel="1" aria-pressed="false">Eigener Vertrag</button></div>
+  <dl class="fakten" data-blatt="0"><div><dt>Beitrag</dt><dd>Meist aus dem Brutto, das spart heute Steuer und Sozialabgaben.</dd></div><div><dt>Gesundheitsfragen</dt><dd>Ab etwa 10 Teilnehmenden oft stark verkürzt.</dd></div><div><dt>Jobwechsel</dt><dd>Nicht immer mitnehmbar. Oft privat weiterführbar.</dd></div></dl>
+  <dl class="fakten" data-blatt="1" hidden><div><dt>Beitrag</dt><dd>Zahlst du selbst aus dem Netto.</dd></div><div><dt>Gesundheitsfragen</dt><dd>In der Regel ausführlich.</dd></div><div><dt>Jobwechsel</dt><dd>Der Vertrag gehört dir und geht mit.</dd></div></dl>
+</div></div></section>
 <section class="band"><div class="wrap">
   <h2>In Zahlen</h2>
   <div class="zahlen"><div class="zahl"><b>32,7 Tage</b><p>krank im Jahr in der Altenpflege, in der Krankenpflege 25,8, im Schnitt aller Berufstätigen 17,7.</p><small>Techniker Krankenkasse, Auswertung Mai 2026, Daten 2025</small></div></div>
@@ -51,7 +73,6 @@
   <div class="grid grid-3"><article class="card"><h3>So funktioniert es</h3><p>Dein Arbeitgeber schließt einen Gruppenvertrag bei einem Versicherer ab, du trittst bei. Den Beitrag zahlst du meist über eine Gehaltsumwandlung aus dem Bruttogehalt. Das spart Steuern und Sozialabgaben. Manche Arbeitgeber legen etwas dazu.</p></article><article class="card"><h3>Was du dir zeigen lassen solltest</h3><p>Wie hoch ist die Rente? Bis zu welchem Alter wird sie gezahlt? Wie ist dein Beruf eingestuft? Und wird bei der Aufnahme geprüft oder nicht? Machen in einem Betrieb mindestens etwa 10 Mitarbeitende mit, können die Gesundheitsfragen stark verkürzt sein. Die genaue Grenze legt jeder Versicherer selbst fest.</p></article><article class="card"><h3>Wenn du den Arbeitgeber wechselst</h3><p>Nicht jeder Gruppenvertrag lässt sich zum nächsten Träger mitnehmen. Oft kannst du ihn privat weiterführen. Wie das bei dir geht, klärst du am besten vor dem Wechsel.</p></article></div>
   <p class="fine">Gesundheitsangaben gehören nicht ins Online-Formular. Wir bereiten sie mit dir im Gespräch vor. Allgemeine Information, keine Steuer- oder Rechtsberatung. Stand Dezember 2026.</p>
 </div></section>
-
 <section class="band band-tint"><div class="wrap guide-teaser">
   <article class="gcard"><img src="assets/cover-pflegereport.png" alt="Titelseite Pflegereport" width="300" height="424" loading="lazy">
   <div><p class="eyebrow">Kostenlos · PDF · 15 Seiten</p><h3>Pflegereport</h3><p>Sieben Stellen, an denen du als Pflegekraft Zuschüsse, Zulagen und Bonus nutzen kannst: Krankenkasse, Bonusprogramm, Betriebsrente, Zusatzversorgung, VL, Altersvorsorgedepot und Absicherung.</p><ul class="mini"><li>Was dir Krankenkasse und Arbeitgeber zusätzlich zahlen können</li><li>Eine Beispielrechnung für eine Pflegefachkraft, mit und ohne Kind</li><li>Ein Check mit acht Fragen: Wo ist bei dir noch etwas drin?</li></ul><a class="more" href="pflegereport.html">Mehr zum Pflegereport →</a></div></article>
@@ -60,13 +81,11 @@
   <h2>Häufige Fragen</h2>
   <div class="faq"><details><summary>Muss ich Gesundheitsangaben im Formular machen?</summary><p>Nein. Gesundheitsangaben gehören nicht ins Online-Formular. Wir bereiten sie mit dir im Gespräch vor.</p></details><details><summary>Muss ich viele Gesundheitsfragen beantworten?</summary><p>Bei einem Gruppenvertrag oft deutlich weniger als bei einem Einzelvertrag. Ab etwa 10 teilnehmenden Mitarbeitenden im Betrieb können die Gesundheitsfragen stark verkürzt sein. Wie viel genau entfällt, hängt vom Versicherer ab. Was bei dir gilt, besprechen wir vertraulich im Gespräch.</p></details><details><summary>Ist das besser als eine eigene Berufsunfähigkeitsversicherung?</summary><p>Nicht pauschal. Der Gruppenvertrag kann bequem und günstig sein. Ein eigener Vertrag gehört dir, auch wenn du den Träger wechselst. Wir legen beides nebeneinander.</p></details><details><summary>Wird die Rente versteuert?</summary><p>Das hängt davon ab, wie der Vertrag gebaut ist und wie du den Beitrag gezahlt hast. Das rechnen wir vorher mit dir durch.</p></details><details><summary>Was, wenn ich gesundheitlich schon etwas habe?</summary><p>Das ist immer ein Einzelfall und gehört ins vertrauliche Gespräch, nicht ins Internet.</p></details></div>
 </div></section>
-
 <section class="band band-navy cta-band"><div class="wrap center">
   <h2>Fang mit einem Guide an. Den Rest klären wir zusammen.</h2><p class="lead">Hol dir unseren Pflegereport oder den Altersvorsorgedepot-Guide. Kostenlos per E-Mail, danach ein kurzer Anruf von uns.</p>
   <a class="btn btn-green btn-lg" href="pflegereport.html#anfordern">Pflegereport kostenlos holen →</a>
   <p class="cta-alt">Lieber direkt sprechen? <a href="check.html">60-Sekunden-Check</a>, dann melden wir uns.</p>
-</div></section>
-</main>
+</div></section></main>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><img class="foot-logo" src="assets/logo.png" alt="FinanzCare – Verstehen. Planen. Vorsorgen." width="260" height="170"></div>

@@ -25,7 +25,7 @@
       <div class="nav-group"><button class="nav-parent is-active" type="button" aria-expanded="false" aria-controls="m-themen">Themen<span class="caret" aria-hidden="true"></span></button><div class="nav-menu" id="m-themen"><a href="arbeitgeber-zuschuesse.html"><strong>Arbeitgeber-Zuschüsse</strong><span>Was dein Arbeitgeber dazugibt</span></a><a href="absicherung.html"><strong>Absicherung</strong><span>Wenn du nicht mehr arbeiten kannst</span></a><a href="betriebliche-bu.html"><strong>Betriebliche BU</strong><span>Absicherung über den Arbeitgeber</span></a><a href="altersvorsorge.html"><strong>Altersvorsorge</strong><span>Damit es im Alter reicht</span></a><a href="krankenkasse.html" aria-current=page><strong>Krankenkasse</strong><span>Beitrag, Zusatzbeitrag, Wechsel</span></a><a href="krankenzusatz.html"><strong>Krankenzusatz</strong><span>Zahn, Brille, Krankenhaus: was die Kasse nicht zahlt</span></a><a href="betriebliche-kv.html"><strong>Betriebliche KV</strong><span>Gesundheitsleistungen vom Arbeitgeber</span></a><a href="teilzeit.html"><strong>Teilzeit</strong><span>Was Teilzeit für Rente und Geld heißt</span></a></div></div>
       <a class="nav-link" href="altersvorsorgedepot-guide.html">Altersvorsorgedepot</a><a class="nav-link" href="guides.html">Kostenlose Guides</a><a class="nav-link" href="wissen.html">Wissen</a><a class="nav-link" href="ueber-uns.html">Über uns</a>
     </nav>
-    <a class="btn btn-green btn-sm" href="termin.html">Erstgespräch anfragen</a>
+    <a class="btn btn-green btn-sm" href="check.html">60-Sekunden-Check</a>
     <button class="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i></button>
   </div>
   <nav class="mnav" hidden aria-label="Mobile Navigation"><span class="mnav-h">Themen</span><a class="mnav-sub" href="arbeitgeber-zuschuesse.html">Arbeitgeber-Zuschüsse</a><a class="mnav-sub" href="absicherung.html">Absicherung</a><a class="mnav-sub" href="betriebliche-bu.html">Betriebliche BU</a><a class="mnav-sub" href="altersvorsorge.html">Altersvorsorge</a><a class="mnav-sub" href="krankenkasse.html" aria-current=page>Krankenkasse</a><a class="mnav-sub" href="krankenzusatz.html">Krankenzusatz</a><a class="mnav-sub" href="betriebliche-kv.html">Betriebliche KV</a><a class="mnav-sub" href="teilzeit.html">Teilzeit</a><a href="altersvorsorgedepot-guide.html">Altersvorsorgedepot</a><a href="guides.html">Kostenlose Guides</a><a href="wissen.html">Wissen</a><a href="ueber-uns.html">Über uns</a><a href="check.html">60-Sekunden-Check</a><a class="btn btn-green" href="termin.html">Erstgespräch anfragen</a></nav>
@@ -38,6 +38,21 @@
   <p class="lead">Die meisten Leistungen schreibt das Gesetz vor, deshalb sind sie bei allen gesetzlichen Kassen gleich. Beim Zusatzbeitrag, beim Bonusprogramm und bei Wahltarifen unterscheiden sie sich deutlich.</p>
   <div class="hero-actions"><a class="btn btn-green btn-lg" href="pflegereport.html#anfordern">Kostenlosen Guide holen →</a><a class="btn btn-ghost btn-lg" href="check.html">60-Sekunden-Check</a></div>
 </div></section>
+<section class="band band-tint" id="mitmachen"><div class="wrap"><h2>Was würdest du sparen?</h2><p class="lead">Dein Gehalt, deine Kasse, eine günstigere. Mehr braucht es nicht.</p>
+<div class="calc" data-w="kasse">
+  <div class="calc-in">
+    <div class="calc-field"><label for="k-brutto">Dein Brutto im Monat <output id="o-k-brutto" data-einheit=" €"></output></label><input type="range" id="k-brutto" min="1500" max="7000" step="1" value="3863"><p class="hint">Beiträge zahlst du nur bis 6.375 € im Monat (2027).</p></div>
+    <div class="calc-field"><label for="k-alt">Zusatzbeitrag deiner Kasse <output id="o-k-alt" data-einheit=" %"></output></label><input type="range" id="k-alt" min="2.5" max="4.4" step="0.01" value="4.39"><p class="hint">Steht auf deiner Gehaltsabrechnung oder auf der Seite deiner Kasse.</p></div>
+    <div class="calc-field"><label for="k-neu">Zusatzbeitrag zum Vergleich <output id="o-k-neu" data-einheit=" %"></output></label><input type="range" id="k-neu" min="2.5" max="4.4" step="0.01" value="2.5"></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <p class="calc-label">Unterschied für dich im Jahr</p>
+    <p class="calc-big"><span data-o="summe"></span></p>
+    <p data-o="satz"></p>
+    <div class="gap-bars" aria-hidden="true"><div><span>Deine Kasse</span><div class="track"><span class="b-gap" data-o="b-alt"></span></div></div><div><span>Vergleich</span><div class="track"><span class="b-vw" data-o="b-neu"></span></div></div></div>
+  </div>
+</div>
+<p class="fine">Du trägst die Hälfte des Zusatzbeitrags. Vor Steuer, gerundet. Leistungen, Bonusprogramm und Wahltarife vorher mit ansehen.</p></div></section>
 <section class="band"><div class="wrap">
   <h2>In Zahlen</h2>
   <div class="zahlen"><div class="zahl"><b>2,5 bis 4,4 %</b><p>So weit liegen die Zusatzbeiträge bundesweit geöffneter Kassen 2026 auseinander. Du trägst die Hälfte.</p><small>Kassenangaben, Stand Herbst 2026; § 249 SGB V</small></div><div class="zahl"><b>438 €</b><p>im Jahr weniger bei 3.863 € brutto, wenn du von einer teuren zu einer günstigen Kasse wechselst (vor Steuer).</p><small>eigene Rechnung: 3.863 € × 1,89 % ÷ 2 × 12</small></div><div class="zahl"><b>bis 600 €</b><p>im Jahr darf ein Wahltarif mit Prämie höchstens zurückzahlen. Die meisten Kassen zahlen weniger.</p><small>§ 53 SGB V</small></div></div>
@@ -51,7 +66,6 @@
   <div class="grid grid-3"><article class="card"><h3>Zusatzbeitrag</h3><p>Er unterscheidet sich je Kasse und wird meist zum Jahreswechsel neu festgesetzt, Erhöhungen gehen auch unterjährig. Der amtliche Durchschnitt 2026 liegt bei 2,9 %, viele Kassen liegen darüber. Was du zahlst, steht auf deiner Gehaltsabrechnung.</p></article><article class="card"><h3>Bonusprogramm</h3><p>Fast jede Kasse hat eins. Für Vorsorge und Bewegung gibt es Geld bar oder als Zuschuss, zum Beispiel zu einer neuen Absicherung, zur Brille oder zum Fitnessstudio. Bei manchen Kassen bis zu 300 € im ersten Jahr, bei vielen eher um die 100 €.</p></article><article class="card"><h3>Wahltarif mit Prämie</h3><p>Nutzt du ein Jahr keine Leistungen außer Vorsorge, gibt es Geld zurück. Dafür bindest du dich mindestens ein Jahr, beim Selbstbehalt drei Jahre. Lohnt sich nur, wenn du selten zum Arzt musst.</p></article></div>
   <p class="fine">Allgemeine Information. Zusatzbeiträge Stand November 2026, sie können sich jährlich ändern. Gesundheitsangaben werden nie online abgefragt.</p>
 </div></section>
-
 <section class="band band-tint"><div class="wrap guide-teaser">
   <article class="gcard"><img src="assets/cover-pflegereport.png" alt="Titelseite Pflegereport" width="300" height="424" loading="lazy">
   <div><p class="eyebrow">Kostenlos · PDF · 15 Seiten</p><h3>Pflegereport</h3><p>Sieben Stellen, an denen du als Pflegekraft Zuschüsse, Zulagen und Bonus nutzen kannst: Krankenkasse, Bonusprogramm, Betriebsrente, Zusatzversorgung, VL, Altersvorsorgedepot und Absicherung.</p><ul class="mini"><li>Was dir Krankenkasse und Arbeitgeber zusätzlich zahlen können</li><li>Eine Beispielrechnung für eine Pflegefachkraft, mit und ohne Kind</li><li>Ein Check mit acht Fragen: Wo ist bei dir noch etwas drin?</li></ul><a class="more" href="pflegereport.html">Mehr zum Pflegereport →</a></div></article>
@@ -60,13 +74,11 @@
   <h2>Häufige Fragen</h2>
   <div class="faq"><details><summary>Wann kann ich wechseln?</summary><p>Nach 12 Monaten in deiner Kasse. Der Wechsel gilt dann zum Ende des übernächsten Monats. Erhöht deine Kasse den Zusatzbeitrag, kannst du auch früher wechseln. Ausnahme: Hast du einen Wahltarif, bist du bis zu dessen Ende gebunden (Prämie 1 Jahr, Selbstbehalt 3 Jahre). Die neue Kasse erledigt die Kündigung, sag deinem Arbeitgeber trotzdem kurz Bescheid.</p></details><details><summary>Verliere ich beim Wechsel etwas?</summary><p>Die gesetzlichen Leistungen bleiben gleich. Bonuspunkte können aber verfallen, und ein laufender Wahltarif bindet dich bis zu seinem Ende. Das schauen wir vorher an.</p></details><details><summary>Und die private Krankenversicherung?</summary><p>Für angestellte Pflegekräfte ist sie meist keine Option. Wir erklären, wann sie überhaupt in Frage kommt.</p></details></div>
 </div></section>
-
 <section class="band band-navy cta-band"><div class="wrap center">
   <h2>Fang mit einem Guide an. Den Rest klären wir zusammen.</h2><p class="lead">Hol dir unseren Pflegereport oder den Altersvorsorgedepot-Guide. Kostenlos per E-Mail, danach ein kurzer Anruf von uns.</p>
   <a class="btn btn-green btn-lg" href="pflegereport.html#anfordern">Pflegereport kostenlos holen →</a>
   <p class="cta-alt">Lieber direkt sprechen? <a href="check.html">60-Sekunden-Check</a>, dann melden wir uns.</p>
-</div></section>
-</main>
+</div></section></main>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><img class="foot-logo" src="assets/logo.png" alt="FinanzCare – Verstehen. Planen. Vorsorgen." width="260" height="170"></div>

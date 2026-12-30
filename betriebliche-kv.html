@@ -25,7 +25,7 @@
       <div class="nav-group"><button class="nav-parent is-active" type="button" aria-expanded="false" aria-controls="m-themen">Themen<span class="caret" aria-hidden="true"></span></button><div class="nav-menu" id="m-themen"><a href="arbeitgeber-zuschuesse.html"><strong>Arbeitgeber-Zuschüsse</strong><span>Was dein Arbeitgeber dazugibt</span></a><a href="absicherung.html"><strong>Absicherung</strong><span>Wenn du nicht mehr arbeiten kannst</span></a><a href="betriebliche-bu.html"><strong>Betriebliche BU</strong><span>Absicherung über den Arbeitgeber</span></a><a href="altersvorsorge.html"><strong>Altersvorsorge</strong><span>Damit es im Alter reicht</span></a><a href="krankenkasse.html"><strong>Krankenkasse</strong><span>Beitrag, Zusatzbeitrag, Wechsel</span></a><a href="krankenzusatz.html"><strong>Krankenzusatz</strong><span>Zahn, Brille, Krankenhaus: was die Kasse nicht zahlt</span></a><a href="betriebliche-kv.html" aria-current=page><strong>Betriebliche KV</strong><span>Gesundheitsleistungen vom Arbeitgeber</span></a><a href="teilzeit.html"><strong>Teilzeit</strong><span>Was Teilzeit für Rente und Geld heißt</span></a></div></div>
       <a class="nav-link" href="altersvorsorgedepot-guide.html">Altersvorsorgedepot</a><a class="nav-link" href="guides.html">Kostenlose Guides</a><a class="nav-link" href="wissen.html">Wissen</a><a class="nav-link" href="ueber-uns.html">Über uns</a>
     </nav>
-    <a class="btn btn-green btn-sm" href="termin.html">Erstgespräch anfragen</a>
+    <a class="btn btn-green btn-sm" href="check.html">60-Sekunden-Check</a>
     <button class="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i></button>
   </div>
   <nav class="mnav" hidden aria-label="Mobile Navigation"><span class="mnav-h">Themen</span><a class="mnav-sub" href="arbeitgeber-zuschuesse.html">Arbeitgeber-Zuschüsse</a><a class="mnav-sub" href="absicherung.html">Absicherung</a><a class="mnav-sub" href="betriebliche-bu.html">Betriebliche BU</a><a class="mnav-sub" href="altersvorsorge.html">Altersvorsorge</a><a class="mnav-sub" href="krankenkasse.html">Krankenkasse</a><a class="mnav-sub" href="krankenzusatz.html">Krankenzusatz</a><a class="mnav-sub" href="betriebliche-kv.html" aria-current=page>Betriebliche KV</a><a class="mnav-sub" href="teilzeit.html">Teilzeit</a><a href="altersvorsorgedepot-guide.html">Altersvorsorgedepot</a><a href="guides.html">Kostenlose Guides</a><a href="wissen.html">Wissen</a><a href="ueber-uns.html">Über uns</a><a href="check.html">60-Sekunden-Check</a><a class="btn btn-green" href="termin.html">Erstgespräch anfragen</a></nav>
@@ -38,6 +38,21 @@
   <p class="lead">Bei der betrieblichen Krankenversicherung zahlt dein Arbeitgeber einen Beitrag für zusätzliche Gesundheitsleistungen, zum Beispiel für Zahn, Brille oder Vorsorge. Du verzichtest dafür auf nichts.</p>
   <div class="hero-actions"><a class="btn btn-green btn-lg" href="pflegereport.html#anfordern">Kostenlosen Guide holen →</a><a class="btn btn-ghost btn-lg" href="check.html">60-Sekunden-Check</a></div>
 </div></section>
+<section class="band band-tint" id="mitmachen"><div class="wrap"><h2>Die 50-Euro-Grenze</h2><p class="lead">Schieb mal über 50 Euro. Ein einziger Schritt macht den Unterschied.</p>
+<div class="calc" data-w="bkv">
+  <div class="calc-in">
+    <div class="calc-field"><label for="v-bei">Beitrag vom Arbeitgeber im Monat <output id="o-v-bei" data-einheit=" €"></output></label><input type="range" id="v-bei" min="10" max="70" step="1" value="35"></div>
+    <p class="calc-field"><b>Was wäre dir wichtig?</b></p>
+    <div class="chips" role="group" aria-label="Wunschleistungen"><button type="button" aria-pressed="false">Zahnersatz</button><button type="button" aria-pressed="false">Brille</button><button type="button" aria-pressed="false">Vorsorge</button><button type="button" aria-pressed="false">Heilpraktiker</button><button type="button" aria-pressed="false">Krankenhaus</button></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <p class="calc-label">Im Jahr zahlt dein Arbeitgeber</p>
+    <p class="calc-big"><span data-o="summe"></span></p>
+    <p class="ampel" data-o="satz"></p>
+    <p data-o="wahl"></p>
+  </div>
+</div>
+<p class="fine">Die 50 € gelten für alle Sachbezüge zusammen, auch zum Beispiel Tankgutscheine. Welche Leistungen drin sind, entscheidet der Tarif.</p></div></section>
 <section class="band"><div class="wrap">
   <h2>In Zahlen</h2>
   <div class="zahlen"><div class="zahl"><b>50 €</b><p>im Monat darf der Beitrag je Person höchstens betragen, damit er steuer- und sozialabgabenfrei bleibt. Es ist eine Freigrenze: Schon ein Cent mehr, und alles ist steuerpflichtig.</p><small>§ 8 Abs. 2 Satz 11 EStG</small></div></div>
@@ -51,7 +66,6 @@
   <div class="grid grid-3"><article class="card"><h3>So funktioniert es</h3><p>Dein Arbeitgeber schließt einen Gruppenvertrag ab und zahlt den Beitrag zusätzlich zu deinem Gehalt. Bleibt er unter der Freigrenze von 50 € im Monat, ist er für dich steuer- und sozialabgabenfrei.</p></article><article class="card"><h3>Was drinstecken kann</h3><p>Das hängt vom Tarif ab. Typisch sind Zuschüsse zu Zahnersatz, Brille, Vorsorge, Heilpraktiker oder zum Krankenhaus. Wartezeiten und Gesundheitsfragen sind je nach Tarif unterschiedlich geregelt.</p></article><article class="card"><h3>Was du tun kannst</h3><p>Frag bei Personalabteilung oder Mitarbeitervertretung, ob es so etwas gibt, und lass dir die Bedingungen zeigen. Wir schauen gern mit dir, was es leistet und was bleibt.</p></article></div>
   <p class="fine">Gesundheitsangaben gehören nicht ins Online-Formular. Wir bereiten sie mit dir im Gespräch vor. Allgemeine Information, keine Steuer- oder Rechtsberatung. Stand Dezember 2026.</p>
 </div></section>
-
 <section class="band band-tint"><div class="wrap guide-teaser">
   <article class="gcard"><img src="assets/cover-pflegereport.png" alt="Titelseite Pflegereport" width="300" height="424" loading="lazy">
   <div><p class="eyebrow">Kostenlos · PDF · 15 Seiten</p><h3>Pflegereport</h3><p>Sieben Stellen, an denen du als Pflegekraft Zuschüsse, Zulagen und Bonus nutzen kannst: Krankenkasse, Bonusprogramm, Betriebsrente, Zusatzversorgung, VL, Altersvorsorgedepot und Absicherung.</p><ul class="mini"><li>Was dir Krankenkasse und Arbeitgeber zusätzlich zahlen können</li><li>Eine Beispielrechnung für eine Pflegefachkraft, mit und ohne Kind</li><li>Ein Check mit acht Fragen: Wo ist bei dir noch etwas drin?</li></ul><a class="more" href="pflegereport.html">Mehr zum Pflegereport →</a></div></article>
@@ -60,13 +74,11 @@
   <h2>Häufige Fragen</h2>
   <div class="faq"><details><summary>Muss ich Gesundheitsangaben im Formular machen?</summary><p>Nein. Gesundheitsangaben gehören nicht ins Online-Formular. Wir bereiten sie mit dir im Gespräch vor.</p></details><details><summary>Kann ich selbst eine betriebliche Krankenversicherung abschließen?</summary><p>Sie läuft immer über deinen Arbeitgeber. Für dich allein gibt es die private Zusatzversicherung, mehr dazu auf der Seite Krankenzusatz.</p></details><details><summary>Muss ich etwas dazuzahlen?</summary><p>Das hängt vom Modell deines Arbeitgebers ab. Auch das schauen wir uns im Gespräch an.</p></details></div>
 </div></section>
-
 <section class="band band-navy cta-band"><div class="wrap center">
   <h2>Fang mit einem Guide an. Den Rest klären wir zusammen.</h2><p class="lead">Hol dir unseren Pflegereport oder den Altersvorsorgedepot-Guide. Kostenlos per E-Mail, danach ein kurzer Anruf von uns.</p>
   <a class="btn btn-green btn-lg" href="pflegereport.html#anfordern">Pflegereport kostenlos holen →</a>
   <p class="cta-alt">Lieber direkt sprechen? <a href="check.html">60-Sekunden-Check</a>, dann melden wir uns.</p>
-</div></section>
-</main>
+</div></section></main>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><img class="foot-logo" src="assets/logo.png" alt="FinanzCare – Verstehen. Planen. Vorsorgen." width="260" height="170"></div>

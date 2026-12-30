@@ -25,7 +25,7 @@
       <div class="nav-group"><button class="nav-parent is-active" type="button" aria-expanded="false" aria-controls="m-themen">Themen<span class="caret" aria-hidden="true"></span></button><div class="nav-menu" id="m-themen"><a href="arbeitgeber-zuschuesse.html"><strong>Arbeitgeber-Zuschüsse</strong><span>Was dein Arbeitgeber dazugibt</span></a><a href="absicherung.html"><strong>Absicherung</strong><span>Wenn du nicht mehr arbeiten kannst</span></a><a href="betriebliche-bu.html"><strong>Betriebliche BU</strong><span>Absicherung über den Arbeitgeber</span></a><a href="altersvorsorge.html"><strong>Altersvorsorge</strong><span>Damit es im Alter reicht</span></a><a href="krankenkasse.html"><strong>Krankenkasse</strong><span>Beitrag, Zusatzbeitrag, Wechsel</span></a><a href="krankenzusatz.html" aria-current=page><strong>Krankenzusatz</strong><span>Zahn, Brille, Krankenhaus: was die Kasse nicht zahlt</span></a><a href="betriebliche-kv.html"><strong>Betriebliche KV</strong><span>Gesundheitsleistungen vom Arbeitgeber</span></a><a href="teilzeit.html"><strong>Teilzeit</strong><span>Was Teilzeit für Rente und Geld heißt</span></a></div></div>
       <a class="nav-link" href="altersvorsorgedepot-guide.html">Altersvorsorgedepot</a><a class="nav-link" href="guides.html">Kostenlose Guides</a><a class="nav-link" href="wissen.html">Wissen</a><a class="nav-link" href="ueber-uns.html">Über uns</a>
     </nav>
-    <a class="btn btn-green btn-sm" href="termin.html">Erstgespräch anfragen</a>
+    <a class="btn btn-green btn-sm" href="check.html">60-Sekunden-Check</a>
     <button class="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i></button>
   </div>
   <nav class="mnav" hidden aria-label="Mobile Navigation"><span class="mnav-h">Themen</span><a class="mnav-sub" href="arbeitgeber-zuschuesse.html">Arbeitgeber-Zuschüsse</a><a class="mnav-sub" href="absicherung.html">Absicherung</a><a class="mnav-sub" href="betriebliche-bu.html">Betriebliche BU</a><a class="mnav-sub" href="altersvorsorge.html">Altersvorsorge</a><a class="mnav-sub" href="krankenkasse.html">Krankenkasse</a><a class="mnav-sub" href="krankenzusatz.html" aria-current=page>Krankenzusatz</a><a class="mnav-sub" href="betriebliche-kv.html">Betriebliche KV</a><a class="mnav-sub" href="teilzeit.html">Teilzeit</a><a href="altersvorsorgedepot-guide.html">Altersvorsorgedepot</a><a href="guides.html">Kostenlose Guides</a><a href="wissen.html">Wissen</a><a href="ueber-uns.html">Über uns</a><a href="check.html">60-Sekunden-Check</a><a class="btn btn-green" href="termin.html">Erstgespräch anfragen</a></nav>
@@ -38,6 +38,27 @@
   <p class="lead">Die Kasse zahlt viel, aber nicht alles. Beim Zahnersatz, bei der Brille und im Krankenhaus bleiben oft Lücken. Ob du sie füllen willst, entscheidest du.</p>
   <div class="hero-actions"><a class="btn btn-green btn-lg" href="pflegereport.html#anfordern">Kostenlosen Guide holen →</a><a class="btn btn-ghost btn-lg" href="check.html">60-Sekunden-Check</a></div>
 </div></section>
+<section class="band band-tint" id="mitmachen"><div class="wrap"><h2>Was bleibt an dir hängen?</h2><p class="lead">Zwei Beispiele zum Ausprobieren: Zahnersatz und Brille.</p>
+<div class="calc" data-w="zahn">
+  <div class="calc-in">
+    <p class="calc-field"><b>Dein Bonusheft</b></p>
+    <div class="umschalt" role="group" aria-label="Bonusheft"><button type="button" data-proz="60" aria-pressed="true">Lücken</button><button type="button" data-proz="70" aria-pressed="false">5 Jahre</button><button type="button" data-proz="75" aria-pressed="false">10 Jahre</button></div>
+    <div class="calc-field"><label for="z-rech">Deine Zahnarzt-Rechnung <output id="o-z-rech" data-einheit=" €"></output></label><input type="range" id="z-rech" min="500" max="5000" step="100" value="2500"></div>
+    <div class="calc-field"><label for="z-regel">Davon kostet die einfachste Versorgung <output id="o-z-regel" data-einheit=" €"></output></label><input type="range" id="z-regel" min="200" max="2000" step="50" value="800"><p class="hint">Die Kasse rechnet ihren Anteil nur hierauf.</p></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <p class="calc-label">Dein Eigenanteil</p>
+    <p class="calc-big"><span data-o="summe"></span></p>
+    <p data-o="satz"></p>
+    <div class="teilung" aria-hidden="true"><span class="s-staat" data-o="b-kasse"></span><span class="s-du" data-o="b-du"></span></div>
+    <p class="legende"><span class="s-staat">Kasse</span><span class="s-du">Du</span></p>
+  </div>
+</div>
+<div class="brille" data-w="brille">
+  <div><div class="calc-field"><label for="b-dpt">Deine Sehstärke in Dioptrien <output id="o-b-dpt" data-einheit=""></output></label><input type="range" id="b-dpt" min="0" max="10" step="0.25" value="2.5"><p class="hint">Ohne Hornhautverkrümmung und für Erwachsene.</p></div></div>
+  <p class="antwort" aria-live="polite" data-o="satz"></p>
+</div>
+<p class="fine">Vereinfachte Beispielrechnung. Die Werte für deine Rechnung stehen im Heil- und Kostenplan deiner Zahnarztpraxis.</p></div></section>
 <section class="band"><div class="wrap">
   <h2>In Zahlen</h2>
   <div class="zahlen"><div class="zahl"><b>60 %</b><p>der Kosten für die einfachste Zahnersatz-Versorgung zahlt die Kasse als Festzuschuss. Mehrkosten zahlst du selbst.</p><small>§ 55 Abs. 1 SGB V</small></div><div class="zahl"><b>70 bis 75 %</b><p>mit lückenlosem Bonusheft: 70 % nach fünf Jahren, 75 % nach zehn Jahren jährlicher Kontrolle beim Zahnarzt.</p><small>§ 55 Abs. 1 SGB V</small></div><div class="zahl"><b>mehr als 6</b><p>Dioptrien braucht es in der Regel, damit die Kasse bei der Brille mitzahlt (bei Hornhautverkrümmung mehr als 4).</p><small>§ 33 Abs. 2 SGB V, Hilfsmittel-Richtlinie</small></div></div>
@@ -51,7 +72,6 @@
   <div class="grid grid-3"><article class="card"><h3>Zahn</h3><p>Hast du ein Bonusheft und gehst jedes Jahr zur Kontrolle? Das hebt den Zuschuss auf 70 und nach zehn Jahren auf 75 %. Eine Zahnzusatzversicherung deckt später einen Teil der Lücke. Bei vielen Tarifen gibt es Wartezeiten oder Höchstbeträge in den ersten Jahren.</p></article><article class="card"><h3>Brille und Vorsorge</h3><p>Ambulante Zusatztarife zahlen oft einen Teil für Brille, Heilpraktiker oder Vorsorge. Schau vorher, was deine Kasse über Bonusprogramm oder Wahltarif schon dazugibt, damit du nichts doppelt bezahlst.</p></article><article class="card"><h3>Krankenhaus und Ausland</h3><p>Stationäre Zusatztarife zahlen Ein- oder Zweibettzimmer und Chefarztbehandlung. Für Reisen außerhalb Europas fehlt der Schutz der gesetzlichen Kasse in der Regel, dafür gibt es eine Auslandsreise-Krankenversicherung.</p></article></div>
   <p class="fine">Gesundheitsangaben gehören nicht ins Online-Formular. Wir bereiten sie mit dir im Gespräch vor. Allgemeine Information, keine Steuer- oder Rechtsberatung. Stand Dezember 2026.</p>
 </div></section>
-
 <section class="band band-tint"><div class="wrap guide-teaser">
   <article class="gcard"><img src="assets/cover-pflegereport.png" alt="Titelseite Pflegereport" width="300" height="424" loading="lazy">
   <div><p class="eyebrow">Kostenlos · PDF · 15 Seiten</p><h3>Pflegereport</h3><p>Sieben Stellen, an denen du als Pflegekraft Zuschüsse, Zulagen und Bonus nutzen kannst: Krankenkasse, Bonusprogramm, Betriebsrente, Zusatzversorgung, VL, Altersvorsorgedepot und Absicherung.</p><ul class="mini"><li>Was dir Krankenkasse und Arbeitgeber zusätzlich zahlen können</li><li>Eine Beispielrechnung für eine Pflegefachkraft, mit und ohne Kind</li><li>Ein Check mit acht Fragen: Wo ist bei dir noch etwas drin?</li></ul><a class="more" href="pflegereport.html">Mehr zum Pflegereport →</a></div></article>
@@ -60,13 +80,11 @@
   <h2>Häufige Fragen</h2>
   <div class="faq"><details><summary>Muss ich Gesundheitsangaben im Formular machen?</summary><p>Nein. Gesundheitsangaben gehören nicht ins Online-Formular. Wir bereiten sie mit dir im Gespräch vor.</p></details><details><summary>Brauche ich als Pflegekraft eine Zusatzversicherung?</summary><p>Das kommt darauf an, wo du eine Lücke hast und was dir wichtig ist. Manchmal reicht ein Blick auf Bonusheft und Kassenleistungen. Auch das ist ein Ergebnis.</p></details><details><summary>Was, wenn ich gesundheitlich schon etwas habe?</summary><p>Das ist immer ein Einzelfall und gehört ins vertrauliche Gespräch, nicht ins Internet. Wir klären mit dir, welche Wege es gibt.</p></details></div>
 </div></section>
-
 <section class="band band-navy cta-band"><div class="wrap center">
   <h2>Fang mit einem Guide an. Den Rest klären wir zusammen.</h2><p class="lead">Hol dir unseren Pflegereport oder den Altersvorsorgedepot-Guide. Kostenlos per E-Mail, danach ein kurzer Anruf von uns.</p>
   <a class="btn btn-green btn-lg" href="pflegereport.html#anfordern">Pflegereport kostenlos holen →</a>
   <p class="cta-alt">Lieber direkt sprechen? <a href="check.html">60-Sekunden-Check</a>, dann melden wir uns.</p>
-</div></section>
-</main>
+</div></section></main>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><img class="foot-logo" src="assets/logo.png" alt="FinanzCare – Verstehen. Planen. Vorsorgen." width="260" height="170"></div>
