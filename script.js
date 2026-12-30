@@ -88,3 +88,18 @@
   ["g-netto","g-quote","g-geb","g-alter","g-gr","g-zv","g-inf","g-abz","g-rin","g-rout","g-dyn","g-bis","g-verm"].forEach(function(id){$(id).addEventListener("input",update)});
   update();
 })();
+/* Bewegung: Kopfzeile, Geldfragen zum Antippen, Ablauf */
+(function(){
+  var t=document.querySelector('.top');
+  if(t){var k=function(){t.classList.toggle('klein',scrollY>60)};addEventListener('scroll',k,{passive:true});k()}
+  var g=document.querySelector('.sprech');
+  if(g){var cards=[].slice.call(g.children),z=document.createElement('p');z.className='zaehler';z.setAttribute('aria-live','polite');g.after(z);
+    var zeig=function(){var n=cards.filter(function(c){return c.getAttribute('aria-pressed')==='true'}).length;
+      z.innerHTML=n?(n===1?'Eine davon kennst du.':n+' davon kennst du.')+' <a href="check.html">Sprich uns darauf an →</a>':'Tipp an, was du kennst.'};
+    cards.forEach(function(c){c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-pressed','false');
+      function um(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');zeig()}
+      c.addEventListener('click',um);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();um()}})});
+    zeig()}
+  var s=[].slice.call(document.querySelectorAll('.step'));
+  if(s.length){var w=function(){s.forEach(function(x,i){if(x.getBoundingClientRect().top<innerHeight*(0.78-(innerWidth>960?i*0.1:0)))x.classList.add('an')})};addEventListener('scroll',w,{passive:true});w()}
+})();
