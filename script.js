@@ -54,7 +54,7 @@
     function fertig(){steps.forEach(function(s){s.hidden=true});f.querySelector('.check-nav').hidden=true;f.querySelector('.progress').hidden=true;f.querySelector('.done').hidden=false}
     if(!ep){err.textContent='Entwurf: noch kein Empfänger eingerichtet, es wurde nichts gesendet.';err.hidden=false;return}
     laeuft=true;send.disabled=true;send.textContent='Wird gesendet …';
-    senden(ep,d).then(fertig).catch(function(){laeuft=false;send.disabled=false;send.textContent='Eintragen';err.textContent='Das hat leider nicht geklappt. Bitte versuche es später noch einmal.';err.hidden=false})});
+    senden(ep,d).then(fertig).catch(function(){laeuft=false;send.disabled=false;send.textContent='Check abschicken';err.textContent='Das hat leider nicht geklappt. Bitte versuche es später noch einmal.';err.hidden=false})});
   show();
 })();
 (function(){
