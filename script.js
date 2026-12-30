@@ -116,16 +116,16 @@
     var gruppe=function(sel,fn){alle(sel,w).forEach(function(g){alle('button',g).forEach(function(b){b.addEventListener('click',function(){alle('button',g).forEach(function(x){x.setAttribute('aria-pressed',x===b)});fn(b)})})})};
     var rechne=function(){};
     if(art==='avd'){
-      var sparen=function(mon,jahre,kinder,r,jung){
+      var sparen=function(mon,jahre,kinder,r){
         var rm=Math.pow(1+r,1/12)-1,jahr=mon*12,k=0,ich=0,staat=0,verlauf=[];
         for(var j=1;j<=jahre;j++){
           for(var m=0;m<12;m++){k=k*(1+rm)+mon;ich+=mon}
-          var z=0;if(jahr>=120){z=Math.min(jahr,360)*0.5+Math.max(0,Math.min(jahr,1800)-360)*0.25;if(j<=18)z+=kinder*Math.min(jahr,300);if(jung&&j===1)z+=200}
+          var z=0;if(jahr>=120){z=Math.min(jahr,360)*0.5+Math.max(0,Math.min(jahr,1800)-360)*0.25;if(j<=18)z+=kinder*Math.min(jahr,300)}
           k+=z;staat+=z;verlauf.push([ich,staat,k])}
         return verlauf};
       rechne=function(){
-        var n=v('a-jahre'),r=v('a-rend')/100,c=v('a-kost')/100,jung=document.getElementById('a-jung').checked;
-        var e=sparen(v('a-mon'),n,v('a-kind'),r-c,jung)[n-1];
+        /* feste Annahmen, stehen im Kleingedruckten: 7 % Rendite, 0,2 % Kosten */
+        var n=v('a-jahre'),e=sparen(v('a-mon'),n,v('a-kind'),0.07-0.002)[n-1];
         o('ich').textContent=eur(e[0]);o('staat').textContent=eur(e[1]);o('plus').textContent='+ '+eur(e[1]);o('summe').textContent=eur(e[2]);
         /* Beitrag-Säule bleibt gleich hoch, die Zulage sitzt im selben Maßstab obendrauf (gedeckelt, damit sie ins Feld passt) */
         o('h-staat').style.height=Math.min(130,e[1]/e[0]*180)+'px'};
