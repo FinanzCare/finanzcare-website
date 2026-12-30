@@ -40,14 +40,15 @@
 <section class="band band-tint" id="rechner"><div class="wrap"><h2>Was wird aus deinem Beitrag?</h2><p class="lead">Schieb die Regler und schau, was du, der Staat und die Zeit zusammen ergeben können.</p>
 <div class="calc" data-w="avd">
   <div class="calc-in">
-    <div class="calc-field"><label for="a-mon">Sparbeitrag pro Monat <output id="o-a-mon" data-einheit=" €"></output></label><input type="range" id="a-mon" min="10" max="570" step="5" value="100"><p class="hint">Zulage gibt es auf Beiträge bis 1.800 € im Jahr, also 150 € im Monat.</p></div>
+    <div class="calc-field"><label for="a-mon">Sparbeitrag pro Monat <output id="o-a-mon" data-einheit=" €"></output></label><input type="range" id="a-mon" min="10" max="150" step="5" value="100"><p class="hint">Zulage gibt es auf Beiträge bis 1.800 € im Jahr, also 150 € im Monat.</p></div>
     <div class="calc-field"><label for="a-jahre">So lange hast du noch bis zur Rente <output id="o-a-jahre" data-einheit=" Jahre"></output></label><input type="range" id="a-jahre" min="5" max="45" step="1" value="40"></div>
     <div class="calc-field"><label for="a-kind">Wie viele Kinder mit Kindergeld hast du? <output id="o-a-kind" data-einheit=""></output></label><input type="range" id="a-kind" min="0" max="4" step="1" value="0"><p class="hint">Vereinfacht rechnen wir je Kind 18 Jahre Kinderzulage.</p></div>
   </div>
   <div class="calc-out hell" aria-live="polite">
-    <div class="zwei" aria-hidden="true">
-      <div><div class="turm"><i class="block ich"></i></div><p>Du zahlst ein</p></div>
-      <div><div class="turm"><span class="plus" data-o="plus"></span><i class="block staat" data-o="h-staat"></i><i class="block ich"></i></div><p>Mit Zulage</p></div>
+    <p class="pro-monat">Jeden Monat</p>
+    <div class="zwei">
+      <div><div class="turm"><i class="block ich" data-o="m-ich"></i></div><p>Du zahlst ein</p></div>
+      <div><div class="turm"><i class="block staat" data-o="h-staat"></i><i class="block ich" data-o="m-ich2"></i></div><p>Mit Zulage</p></div>
     </div>
     <dl class="summen">
       <div><dt><span class="punkt ich"></span>Deine Einzahlungen</dt><dd data-o="ich"></dd></div>

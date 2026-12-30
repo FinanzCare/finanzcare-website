@@ -126,9 +126,13 @@
       rechne=function(){
         /* feste Annahmen, stehen im Kleingedruckten: 7 % Rendite, 0,2 % Kosten */
         var n=v('a-jahre'),e=sparen(v('a-mon'),n,v('a-kind'),0.07-0.002)[n-1];
-        o('ich').textContent=eur(e[0]);o('staat').textContent=eur(e[1]);o('plus').textContent='+ '+eur(e[1]);o('summe').textContent=eur(e[2]);
-        /* Beitrag-Säule bleibt gleich hoch, die Zulage sitzt im selben Maßstab obendrauf (gedeckelt, damit sie ins Feld passt) */
-        o('h-staat').style.height=Math.min(130,e[1]/e[0]*180)+'px'};
+        o('ich').textContent=eur(e[0]);o('staat').textContent=eur(e[1]);o('summe').textContent=eur(e[2]);
+        /* In den Säulen stehen Monatsbeträge: Beitrag und Zulage des ersten Jahres geteilt durch 12 */
+        var mon=v('a-mon'),zm=sparen(mon,1,v('a-kind'),0)[0][1]/12,
+            txt=function(x){return x.toLocaleString('de-DE',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €'};
+        o('m-ich').textContent=o('m-ich2').textContent=txt(mon);o('h-staat').textContent=zm?'+ '+txt(zm)+' Zulage':'';
+        /* Die grüne Säule hat bewusst eine feste Höhe (gut lesbar), sie zeigt nicht das Verhältnis */
+        o('h-staat').style.height=zm?'74px':'0px'};
       /* Ein Auftritt: Säulen wachsen, dann fällt die Zulage obendrauf, sobald die Grafik zu sehen ist */
       if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
         var z=w.querySelector('.zwei');z.classList.add('wartet');
